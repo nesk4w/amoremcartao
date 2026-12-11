@@ -1,0 +1,1196 @@
+<!doctype html>
+<html lang="pt-BR" data-mode="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>AmorEmCartão — Nova Paleta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Pacifico&family=Playfair+Display:ital,wght@0,600;0,800;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  /* ============ NOVA PALETA ============
+     Azuis:  #5692B6 · #316E8E · #21354D
+     Escuro: #170812
+     Vermelhos: #880618 · #B40617 · #F63D52
+     Neutros claros: #FFF8EF · #F2E8E6 · #E9EEF2 */
+  :root{
+    --azul-claro:#5692B6; --azul-petroleo:#316E8E; --azul-noite:#21354D;
+    --quase-preto:#170812; --vinho:#880618; --vermelho:#B40617; --coral:#F63D52;
+    --creme:#FFF8EF; --rosa-areia:#F2E8E6; --cinza-azulado:#E9EEF2;
+
+    --bg:var(--creme);
+    --surface:#FFFDF8;
+    --surface-2:var(--rosa-areia);
+    --surface-3:var(--cinza-azulado);
+    --ink:var(--quase-preto);
+    --ink-2:var(--azul-noite);
+    --muted:#5D6B7C;
+    --line:#EADCD6;
+    --primary:var(--vermelho);
+    --primary-hover:var(--vinho);
+    --on-primary:#FFF8EF;
+    --focus:var(--azul-petroleo);
+    --shadow:0 18px 44px rgba(23,8,18,.13);
+    --shadow-sm:0 4px 16px rgba(23,8,18,.08);
+    --radius:20px;
+  }
+  [data-mode="dark"]{
+    --bg:var(--quase-preto);
+    --surface:var(--azul-noite);
+    --surface-2:#1B2C42;
+    --surface-3:#2A415C;
+    --ink:var(--creme);
+    --ink-2:var(--cinza-azulado);
+    --muted:#AFC0D2;
+    --line:rgba(233,238,242,.16);
+    --primary:var(--vermelho);
+    --primary-hover:var(--coral);
+    --focus:var(--azul-claro);
+    --shadow:0 18px 44px rgba(0,0,0,.5);
+    --shadow-sm:0 4px 16px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+    min-height:100vh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    transition:background .35s ease,color .35s ease;
+  }
+  [data-mode="dark"] body{
+    background:
+      radial-gradient(720px 380px at 50% -120px, rgba(246,61,82,.28), transparent 65%),
+      radial-gradient(560px 420px at -140px 30%, rgba(49,110,142,.30), transparent 65%),
+      radial-gradient(560px 420px at 110% 55%, rgba(49,110,142,.22), transparent 65%),
+      var(--quase-preto);
+    background-attachment:fixed;
+  }
+  button{font:inherit;cursor:pointer;min-height:40px}
+  button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+    outline:3px solid var(--focus); outline-offset:2px;
+  }
+  .icon{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .icon.fill{fill:currentColor;stroke:none}
+
+  /* ---------- Barra superior ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:40;
+    backdrop-filter:blur(14px);
+    background:color-mix(in srgb, var(--bg) 86%, transparent);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{
+    max-width:1220px;margin:0 auto;padding:10px 16px;
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  }
+  .wordmark{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0}
+  .seal-mark{
+    width:38px;height:38px;border-radius:50%;flex:none;
+    background:radial-gradient(circle at 34% 30%, var(--coral), var(--vermelho) 55%, var(--vinho));
+    color:var(--creme);display:grid;place-items:center;
+    box-shadow:0 6px 16px rgba(180,6,23,.38), inset 0 0 0 2px rgba(255,248,239,.35);
+  }
+  .wordmark strong{font-family:"Playfair Display",serif;font-size:1.16rem;letter-spacing:.01em;color:var(--ink)}
+  .wordmark small{display:block;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border:1px solid var(--line);background:var(--surface);color:var(--ink-2);
+    border-radius:999px;padding:8px 16px;font-weight:700;font-size:.86rem;
+    transition:background .2s,border-color .2s,transform .15s;
+  }
+  .btn:hover{border-color:var(--azul-claro)}
+  .btn:active{transform:scale(.97)}
+  .btn-primary{background:var(--primary);border-color:var(--primary);color:var(--on-primary);box-shadow:0 8px 20px rgba(180,6,23,.32)}
+  .btn-primary:hover{background:var(--primary-hover);border-color:var(--primary-hover)}
+  .btn-blue{background:var(--azul-petroleo);border-color:var(--azul-petroleo);color:#fff}
+  .btn-blue:hover{background:var(--azul-noite);border-color:var(--azul-noite)}
+  [data-mode="dark"] .btn-blue:hover{background:var(--azul-claro);border-color:var(--azul-claro);color:var(--quase-preto)}
+  .mode-toggle{display:inline-flex;background:var(--surface-3);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+  .mode-toggle button{
+    border:0;background:transparent;color:var(--muted);border-radius:999px;
+    padding:6px 14px;font-weight:700;font-size:.82rem;min-height:36px;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .mode-toggle button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm)}
+  [data-mode="dark"] .mode-toggle button[aria-pressed="true"]{background:var(--vinho);color:var(--creme)}
+
+  /* ---------- Layout ---------- */
+  .layout{
+    max-width:1220px;margin:0 auto;padding:22px 16px 56px;
+    display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:26px;align-items:start;
+  }
+  @media (max-width:920px){ .layout{grid-template-columns:1fr} .preview-col{order:-1} }
+
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow-sm);padding:20px}
+  .tabs{display:flex;gap:4px;background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:4px;flex-wrap:wrap}
+  .tabs button{
+    flex:1 1 auto;border:0;background:transparent;color:var(--muted);
+    border-radius:12px;padding:9px 8px;font-weight:700;font-size:.83rem;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;
+  }
+  .tabs button[aria-selected="true"]{background:var(--surface);color:var(--vermelho);box-shadow:var(--shadow-sm)}
+  [data-mode="dark"] .tabs button[aria-selected="true"]{color:var(--coral)}
+  .tab-page{display:none;flex-direction:column;gap:20px;padding-top:20px}
+  .tab-page.active{display:flex}
+  .field-label{display:block;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+  .hint{font-size:.8rem;color:var(--muted);line-height:1.5;margin:6px 0 0}
+
+  .tpl-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .tpl{
+    text-align:left;border:2px solid var(--line);background:var(--surface);
+    border-radius:16px;padding:13px 14px;color:var(--ink);transition:border-color .2s,background .2s;
+  }
+  .tpl:hover{border-color:var(--azul-claro)}
+  .tpl[aria-pressed="true"]{border-color:var(--vermelho);background:var(--surface-2)}
+  .tpl .tpl-name{font-weight:800;font-size:.9rem;display:flex;align-items:center;gap:7px}
+  .tpl .tpl-name .icon{color:var(--vermelho)}
+  [data-mode="dark"] .tpl .tpl-name .icon{color:var(--coral)}
+  .tpl p{margin:4px 0 0;font-size:.76rem;color:var(--muted);line-height:1.45}
+
+  .theme-row{display:flex;gap:10px;flex-wrap:wrap}
+  .theme-swatch{
+    width:52px;height:52px;border-radius:16px;border:2px solid var(--line);
+    padding:0;position:relative;overflow:hidden;flex:none;
+    transition:transform .15s,border-color .2s;
+  }
+  .theme-swatch:hover{transform:translateY(-2px)}
+  .theme-swatch[aria-pressed="true"]{border-color:var(--vermelho);box-shadow:0 0 0 3px color-mix(in srgb,var(--vermelho) 28%,transparent)}
+  .theme-swatch span{position:absolute;inset:auto 0 0 0;height:38%}
+  .theme-name{font-size:.85rem;font-weight:700;color:var(--ink-2);margin-top:9px}
+  .theme-name small{display:block;font-weight:500;color:var(--muted);font-size:.76rem;margin-top:2px}
+
+  select,input[type="text"],textarea{
+    width:100%;background:var(--surface-2);border:1px solid var(--line);color:var(--ink);
+    border-radius:13px;padding:11px 13px;font:inherit;font-size:.92rem;
+  }
+  [data-mode="dark"] select,[data-mode="dark"] input[type="text"],[data-mode="dark"] textarea{background:var(--surface-2)}
+  textarea{resize:vertical;line-height:1.55}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:480px){ .two-col{grid-template-columns:1fr} .tpl-grid{grid-template-columns:1fr 1fr} }
+
+  .chip-row{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    border:1px solid var(--line);background:var(--surface);color:var(--ink-2);
+    border-radius:999px;padding:8px 15px;font-weight:700;font-size:.83rem;
+    display:inline-flex;align-items:center;gap:7px;
+  }
+  .chip[aria-pressed="true"]{background:var(--azul-noite);border-color:var(--azul-noite);color:var(--creme)}
+  [data-mode="dark"] .chip[aria-pressed="true"]{background:var(--azul-petroleo);border-color:var(--azul-petroleo);color:#fff}
+
+  .phrase-box{background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:14px}
+  .phrase-box .field-label{color:var(--vinho)}
+  [data-mode="dark"] .phrase-box .field-label{color:var(--coral)}
+
+  .upload{
+    display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;
+    border:2px dashed var(--azul-claro);border-radius:16px;padding:20px 14px;cursor:pointer;
+    background:var(--surface-3);color:var(--azul-noite);transition:border-color .2s,background .2s;
+  }
+  [data-mode="dark"] .upload{color:var(--cinza-azulado)}
+  .upload:hover{border-color:var(--vermelho)}
+  .upload strong{font-size:.9rem}
+  .upload small{color:var(--muted);font-size:.74rem}
+  .upload input{position:absolute;opacity:0;width:1px;height:1px}
+
+  .sticker-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:10px}
+  .sticker-grid button{border:0;background:transparent;font-size:1.55rem;border-radius:12px;min-height:46px;transition:transform .15s,background .2s}
+  .sticker-grid button:hover{transform:scale(1.18);background:var(--surface)}
+  .link-btn{border:0;background:none;color:var(--vermelho);font-weight:700;font-size:.8rem;padding:6px 4px;min-height:36px}
+  [data-mode="dark"] .link-btn{color:var(--coral)}
+
+  .switch-row{
+    display:flex;align-items:center;gap:14px;background:var(--surface-2);
+    border:1px solid var(--line);border-radius:16px;padding:15px;
+  }
+  .switch-row .grow{flex:1;min-width:0}
+  .switch-row strong{font-size:.92rem;display:flex;align-items:center;gap:8px}
+  .switch-row strong .icon{color:var(--vermelho)}
+  [data-mode="dark"] .switch-row strong .icon{color:var(--coral)}
+  .switch{
+    width:54px;height:32px;border-radius:999px;border:1px solid var(--line);
+    background:var(--surface-3);position:relative;flex:none;padding:0;min-height:32px;
+    transition:background .25s;
+  }
+  .switch::after{
+    content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;
+    background:var(--surface);box-shadow:var(--shadow-sm);transition:transform .25s;
+  }
+  .switch[aria-checked="true"]{background:var(--vermelho);border-color:var(--vermelho)}
+  .switch[aria-checked="true"]::after{transform:translateX(22px);background:var(--creme)}
+
+  .save-row{border-top:1px solid var(--line);padding-top:18px;margin-top:20px}
+  .save-row .btn{width:100%;padding:13px;font-size:.95rem;border-radius:16px}
+  .save-row .hint{text-align:center}
+
+  /* ---------- Prévia ---------- */
+  .preview-col{position:sticky;top:78px;display:flex;flex-direction:column;align-items:center;gap:16px}
+  @media (max-width:920px){ .preview-col{position:static} }
+  .preview-head{width:100%;max-width:480px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .preview-head .live{display:flex;align-items:center;gap:8px;font-size:.8rem;font-weight:700;color:var(--muted)}
+  .live-dot{width:9px;height:9px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 0 rgba(246,61,82,.55);animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(246,61,82,0)}100%{box-shadow:0 0 0 0 rgba(246,61,82,0)}}
+
+  .stage{width:100%;max-width:480px;perspective:1200px}
+  .envelope-shell{
+    border-radius:28px;padding:14px;
+    background:
+      radial-gradient(420px 220px at 50% -60px, rgba(246,61,82,.45), transparent 65%),
+      linear-gradient(160deg, var(--azul-noite), var(--quase-preto) 72%);
+    box-shadow:var(--shadow);
+    transition:padding .3s,background .3s,box-shadow .3s;
+  }
+  .envelope-shell.bare{background:transparent;box-shadow:none;padding:0}
+  .envelope-cover{
+    width:100%;border:1.5px dashed rgba(86,146,182,.65);border-radius:20px;
+    background:
+      radial-gradient(340px 200px at 50% -40px, rgba(246,61,82,.35), transparent 65%),
+      linear-gradient(165deg, #2A415C, var(--azul-noite) 55%, var(--quase-preto));
+    color:var(--creme);min-height:470px;padding:34px 24px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;
+  }
+  .envelope-cover .seal{
+    width:78px;height:78px;border-radius:50%;display:grid;place-items:center;color:var(--creme);
+    background:radial-gradient(circle at 34% 30%, var(--coral), var(--vermelho) 55%, var(--vinho));
+    box-shadow:0 12px 30px rgba(180,6,23,.5), inset 0 0 0 3px rgba(255,248,239,.35), inset 0 0 0 7px rgba(136,6,24,.55);
+    animation:sealPulse 2.6s ease-in-out infinite;
+  }
+  @keyframes sealPulse{50%{transform:scale(1.05)}}
+  .envelope-cover h2{font-family:"Playfair Display",serif;font-size:1.65rem;margin:8px 0 0}
+  .envelope-cover p{font-family:"Caveat",cursive;font-size:1.45rem;color:var(--cinza-azulado);margin:0}
+  .envelope-cover .open-cta{
+    margin-top:16px;background:var(--vermelho);color:var(--creme);font-weight:800;font-size:.88rem;
+    border-radius:999px;padding:11px 22px;display:inline-flex;gap:8px;align-items:center;
+    box-shadow:0 10px 24px rgba(180,6,23,.45);
+  }
+  .hidden{display:none !important}
+
+  /* ---------- O cartão (temas da nova paleta) ---------- */
+  .card{
+    --card-bg:var(--creme); --card-ink:var(--quase-preto); --card-title:var(--vinho);
+    --card-accent:var(--vermelho); --card-muted:#6B7686; --card-line:#EBD9D2;
+    --pattern-dot:rgba(246,61,82,.16);
+    position:relative;overflow:hidden;border-radius:22px;
+    background:var(--card-bg);color:var(--card-ink);
+    border:1px solid var(--card-line);
+    min-height:500px;padding:28px 26px 22px;
+    display:flex;flex-direction:column;
+    box-shadow:var(--shadow);
+    animation:cardIn .45s ease both;
+  }
+  @keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.985)}}
+  .card[data-theme="creme"]{--card-bg:#FFF8EF;--card-ink:#170812;--card-title:#880618;--card-accent:#B40617;--card-muted:#6B7686;--card-line:#EBD9D2;--pattern-dot:rgba(246,61,82,.15)}
+  .card[data-theme="noite"]{--card-bg:#170812;--card-ink:#FFF8EF;--card-title:#F63D52;--card-accent:#F63D52;--card-muted:#AFC0D2;--card-line:rgba(233,238,242,.18);--pattern-dot:rgba(86,146,182,.22)}
+  .card[data-theme="azul"]{--card-bg:#21354D;--card-ink:#FFF8EF;--card-title:#FFF8EF;--card-accent:#F63D52;--card-muted:#B9C9DA;--card-line:rgba(233,238,242,.2);--pattern-dot:rgba(86,146,182,.3)}
+  .card[data-theme="vinho"]{--card-bg:#880618;--card-ink:#FFF8EF;--card-title:#FFF8EF;--card-accent:#F63D52;--card-muted:#F0C9CE;--card-line:rgba(255,248,239,.28);--pattern-dot:rgba(255,248,239,.14)}
+  .card[data-theme="areia"]{--card-bg:#F2E8E6;--card-ink:#21354D;--card-title:#880618;--card-accent:#316E8E;--card-muted:#68788C;--card-line:#DFCFC9;--pattern-dot:rgba(49,110,142,.16)}
+  .card[data-pattern="hearts"]{background-image:radial-gradient(var(--pattern-dot) 1.6px,transparent 1.7px),radial-gradient(var(--pattern-dot) 1.6px,transparent 1.7px);background-size:24px 24px;background-position:0 0,12px 12px}
+  .card[data-pattern="stars"]{background-image:radial-gradient(var(--pattern-dot) 1.3px,transparent 1.4px);background-size:17px 17px}
+  .card[data-pattern="none"]{background-image:none}
+  .card[data-theme="noite"]{background-image:radial-gradient(380px 200px at 50% -70px,rgba(246,61,82,.4),transparent 65%),radial-gradient(var(--pattern-dot) 1.3px,transparent 1.4px);background-size:auto,19px 19px}
+  .card[data-pattern="none"][data-theme="noite"]{background-image:radial-gradient(380px 200px at 50% -70px,rgba(246,61,82,.4),transparent 65%)}
+
+  .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;border-bottom:1px solid var(--card-line);padding-bottom:14px;position:relative;z-index:2}
+  .card-recipient{font-size:1.55rem;font-weight:700;line-height:1.15;color:var(--card-title);overflow-wrap:anywhere}
+  .card-subtitle{display:block;margin-top:5px;font-family:"Plus Jakarta Sans",sans-serif;font-size:.66rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--card-muted)}
+  .card-badge{font-size:1.7rem;line-height:1}
+  .card-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:15px;padding:22px 2px;position:relative;z-index:2}
+  .card-photo{overflow:hidden;flex:none;box-shadow:0 12px 28px rgba(23,8,18,.25)}
+  .card-photo.circle{width:138px;height:138px;border-radius:50%;border:4px solid var(--card-bg);outline:3px solid var(--card-accent)}
+  .card-photo.rect{width:100%;max-height:210px;border-radius:16px;border:4px solid var(--card-bg);outline:2px solid var(--card-line)}
+  .card-photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .card-title{font-family:"Playfair Display",serif;font-size:1.55rem;font-weight:800;line-height:1.25;color:var(--card-title);margin:0;overflow-wrap:anywhere}
+  .card-message{font-size:1.32rem;line-height:1.5;white-space:pre-line;margin:0;overflow-wrap:anywhere;max-width:38ch}
+  .card[data-font="serif"] .card-message,.card[data-font="serif"] .card-recipient{font-family:"Playfair Display",serif}
+  .card[data-font="serif"] .card-message{font-size:1.08rem}
+  .card[data-font="fancy"] .card-message,.card[data-font="fancy"] .card-recipient{font-family:"Pacifico",cursive}
+  .card[data-font="fancy"] .card-message{font-size:1.05rem;line-height:1.7}
+  .card[data-font="fun"] .card-message,.card[data-font="fun"] .card-recipient{font-family:"Fredoka",sans-serif}
+  .card[data-font="fun"] .card-message{font-size:1.05rem}
+  .card[data-font="sans"] .card-message,.card[data-font="sans"] .card-recipient{font-family:"Plus Jakarta Sans",sans-serif}
+  .card[data-font="sans"] .card-message{font-size:1rem}
+  .card[data-font="hand"] .card-message,.card[data-font="hand"] .card-recipient{font-family:"Caveat",cursive}
+  .card-stickers{position:absolute;inset:0;pointer-events:none;z-index:1}
+  .card-stickers span{position:absolute;font-size:1.7rem;opacity:.92;animation:bob 2.6s ease-in-out infinite}
+  .card-stickers span:nth-child(1){left:12px;top:21%}
+  .card-stickers span:nth-child(2){right:12px;top:21%}
+  .card-stickers span:nth-child(3){left:10px;top:47%}
+  .card-stickers span:nth-child(4){right:10px;top:47%}
+  .card-stickers span:nth-child(5){left:14px;bottom:15%}
+  .card-stickers span:nth-child(6){right:14px;bottom:15%}
+  @keyframes bob{50%{transform:translateY(-7px) rotate(5deg)}}
+  .card-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;border-top:1px solid var(--card-line);padding-top:14px;position:relative;z-index:2}
+  .card-date{font-family:"Plus Jakarta Sans",sans-serif;font-size:.7rem;font-weight:600;color:var(--card-muted)}
+  .card-sender{font-weight:700;font-size:1.12rem;color:var(--card-title);text-align:right;overflow-wrap:anywhere}
+  .card[data-font="hand"] .card-sender{font-family:"Caveat",cursive;font-size:1.35rem}
+
+  .scratch{position:relative;width:100%;border-radius:15px;overflow:hidden;border:2px solid var(--card-accent)}
+  .scratch-under{background:var(--creme);color:var(--vinho);font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:.95rem;line-height:1.5;padding:20px 16px;min-height:84px;display:grid;place-items:center}
+  .scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer;transition:opacity .5s}
+  .scratch canvas.done{opacity:0;pointer-events:none}
+
+  .action-bar{
+    width:100%;max-width:480px;background:var(--surface);border:1px solid var(--line);
+    border-radius:20px;box-shadow:var(--shadow-sm);padding:10px;
+    display:flex;gap:8px;flex-wrap:wrap;
+  }
+  .action-bar .btn{flex:1 1 auto;border-radius:13px}
+  .btn-whats{background:#128C4B;border-color:#128C4B;color:#fff}
+  .btn-whats:hover{background:#0E733D;border-color:#0E733D}
+  .btn-icon{flex:0 0 auto !important;padding:8px 13px}
+
+  /* ---------- Modais / overlays ---------- */
+  .overlay{
+    position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;
+    padding:16px;background:rgba(23,8,18,.72);backdrop-filter:blur(8px);
+  }
+  .overlay.open{display:flex}
+  .modal{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:26px;width:100%;max-width:680px;max-height:86vh;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line)}
+  .modal-head h3{margin:0;font-family:"Playfair Display",serif;font-size:1.25rem}
+  .modal-body{padding:18px 20px;overflow-y:auto}
+  .gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:560px){ .gallery-grid{grid-template-columns:1fr} }
+  .saved{border:1px solid var(--line);border-radius:17px;padding:15px;background:var(--surface-2);display:flex;flex-direction:column;gap:7px}
+  .saved .saved-top{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;font-weight:800;color:var(--vinho)}
+  [data-mode="dark"] .saved .saved-top{color:var(--coral)}
+  .saved .saved-top time{color:var(--muted);font-weight:600}
+  .saved h4{margin:0;font-size:.95rem}
+  .saved p{margin:0;font-size:.82rem;color:var(--muted);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .saved .saved-actions{display:flex;gap:7px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
+  .saved .saved-actions .btn{padding:6px 13px;font-size:.78rem;min-height:36px}
+  .empty{text-align:center;color:var(--muted);padding:38px 16px;font-size:.9rem;line-height:1.6}
+  .empty .icon{width:36px;height:36px;color:var(--coral);margin-bottom:8px}
+
+  .present-overlay{
+    background:
+      radial-gradient(700px 380px at 50% -90px, rgba(246,61,82,.42), transparent 65%),
+      radial-gradient(520px 420px at -120px 70%, rgba(49,110,142,.4), transparent 65%),
+      rgba(23,8,18,.97);
+    flex-direction:column;gap:20px;
+  }
+  .present-slot{width:100%;max-width:500px;max-height:76vh;overflow-y:auto;border-radius:22px}
+  .present-close{position:absolute;top:14px;right:14px;background:rgba(255,248,239,.12);border:1px solid rgba(255,248,239,.3);color:var(--creme);border-radius:50%;width:46px;height:46px;display:grid;place-items:center}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,16px);z-index:80;opacity:0;pointer-events:none;
+    background:var(--azul-noite);color:var(--creme);border:1px solid rgba(233,238,242,.25);
+    border-radius:999px;padding:11px 20px;font-weight:700;font-size:.86rem;box-shadow:var(--shadow);
+    transition:opacity .3s,transform .3s;max-width:calc(100vw - 32px);text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .float-heart{position:fixed;z-index:90;pointer-events:none;animation:floatUp 2.4s ease-out forwards}
+  @keyframes floatUp{to{transform:translateY(-130px) scale(1.35) rotate(18deg);opacity:0}}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="wordmark">
+      <span class="seal-mark" aria-hidden="true">
+        <svg class="icon fill" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.7-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.4 5 18.3 5c3.4 0 5.3 3.6 3.7 6.7C19.5 16.3 12 21 12 21z" transform="scale(.92) translate(1 0)"/></svg>
+      </span>
+      <span><strong>AmorEmCartão</strong><small>Nova paleta · Noite Vermelha</small></span>
+    </div>
+    <div class="mode-toggle" role="group" aria-label="Modo do aplicativo">
+      <button type="button" id="modeLight" aria-pressed="true">Claro</button>
+      <button type="button" id="modeDark" aria-pressed="false">Noite</button>
+    </div>
+    <button type="button" class="btn" id="btnGallery">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M3 9l2-5h14l2 5v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M3 9h18M9 13h6"/></svg>
+      Meus cartões (<span id="savedCount">0</span>)
+    </button>
+    <button type="button" class="btn btn-primary" id="btnPresent">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>
+      Modo Surpresa
+    </button>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- ============ EDITOR ============ -->
+  <section class="panel" aria-label="Editor do cartão">
+    <div class="tabs" role="tablist" aria-label="Seções do editor">
+      <button type="button" role="tab" data-tab="estilo" aria-selected="true">Estilo</button>
+      <button type="button" role="tab" data-tab="texto" aria-selected="false">Texto</button>
+      <button type="button" role="tab" data-tab="arte" aria-selected="false">Arte &amp; Foto</button>
+      <button type="button" role="tab" data-tab="surpresa" aria-selected="false">Surpresa</button>
+    </div>
+
+    <!-- ESTILO -->
+    <div class="tab-page active" id="tab-estilo">
+      <div>
+        <span class="field-label">Tipo de cartão</span>
+        <div class="tpl-grid" id="tplGrid">
+          <button type="button" class="tpl" data-template="classic" aria-pressed="true">
+            <span class="tpl-name"><svg class="icon fill" viewBox="0 0 24 24"><path d="M12 21C7 16.5 3 13.2 3 9.3 3 6.4 5.2 4.5 7.7 4.5c1.7 0 3.3.9 4.3 2.4 1-1.5 2.6-2.4 4.3-2.4 2.5 0 4.7 1.9 4.7 4.8 0 3.9-4 7.2-9 11.7z"/></svg>Romântico Clássico</span>
+            <p>Poético, elegante e apaixonado</p>
+          </button>
+          <button type="button" class="tpl" data-template="coupon" aria-pressed="false">
+            <span class="tpl-name"><svg class="icon" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M13 6v2m0 3v2m0 3v2"/></svg>Vale / Cupom do Amor</span>
+            <p>Massagem, jantar e zero reclamações</p>
+          </button>
+          <button type="button" class="tpl" data-template="certificate" aria-pressed="false">
+            <span class="tpl-name"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg>Certificado Oficial</span>
+            <p>Diploma de “Melhor Esposa do Mundo”</p>
+          </button>
+          <button type="button" class="tpl" data-template="fine" aria-pressed="false">
+            <span class="tpl-name"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3L2 20h20z"/><path d="M12 10v4m0 3v.5"/></svg>Multa do Amor</span>
+            <p>Infração grave: excesso de fofura</p>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <span class="field-label">Tema do cartão</span>
+        <div class="theme-row" id="themeRow"></div>
+        <div class="theme-name" id="themeName"></div>
+      </div>
+
+      <div>
+        <span class="field-label">Fonte da mensagem</span>
+        <select id="fontSelect" aria-label="Fonte da mensagem">
+          <option value="hand">Manuscrito carinhoso (Caveat)</option>
+          <option value="serif">Clássico e elegante (Playfair)</option>
+          <option value="fancy">Romântico cursivo (Pacifico)</option>
+          <option value="fun">Divertido (Fredoka)</option>
+          <option value="sans">Moderno e limpo (Jakarta)</option>
+        </select>
+      </div>
+
+      <div>
+        <span class="field-label">Padrão de fundo</span>
+        <div class="chip-row" id="patternRow">
+          <button type="button" class="chip" data-pattern="hearts" aria-pressed="true">Pontos</button>
+          <button type="button" class="chip" data-pattern="stars" aria-pressed="false">Estrelas</button>
+          <button type="button" class="chip" data-pattern="none" aria-pressed="false">Liso</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEXTO -->
+    <div class="tab-page" id="tab-texto">
+      <div class="two-col">
+        <div>
+          <label class="field-label" for="recipientName">Como você a chama?</label>
+          <input type="text" id="recipientName" value="Minha Princesa" maxlength="60">
+        </div>
+        <div>
+          <label class="field-label" for="senderName">Assinado por</label>
+          <input type="text" id="senderName" value="Seu eterno apaixonado" maxlength="60">
+        </div>
+      </div>
+      <div>
+        <label class="field-label" for="cardTitle">Título do cartão</label>
+        <input type="text" id="cardTitle" value="Razões pelas quais eu te amo hoje" maxlength="90">
+      </div>
+      <div>
+        <label class="field-label" for="cardMessage">Mensagem do coração</label>
+        <textarea id="cardMessage" rows="5" maxlength="600">Você torna meus dias mais leves, mais felizes e cheios de cor. Obrigado por ser minha companheira de vida, minha melhor amiga e meu grande amor!</textarea>
+      </div>
+      <div class="phrase-box">
+        <span class="field-label">Sem inspiração? Sugestões prontas</span>
+        <div class="chip-row" id="phraseRow">
+          <button type="button" class="chip" data-tone="romantic">Romântico</button>
+          <button type="button" class="chip" data-tone="funny">Divertido</button>
+          <button type="button" class="chip" data-tone="short">Curto e doce</button>
+          <button type="button" class="chip" data-tone="apology">Pedido carinhoso</button>
+        </div>
+        <p class="hint">Toque de novo no mesmo tom para ver outra frase.</p>
+      </div>
+    </div>
+
+    <!-- ARTE -->
+    <div class="tab-page" id="tab-arte">
+      <div>
+        <span class="field-label">Foto de vocês</span>
+        <label class="upload" for="photoInput">
+          <svg class="icon" viewBox="0 0 24 24" style="width:26px;height:26px"><path d="M12 16V4m0 0l-4 4m4-4l4 4"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+          <strong>Escolher uma foto</strong>
+          <small>JPG, PNG ou WEBP, direto do seu aparelho</small>
+          <input type="file" id="photoInput" accept="image/*">
+        </label>
+        <div class="chip-row" style="margin-top:12px" id="shapeRow">
+          <button type="button" class="chip" data-shape="circle" aria-pressed="true">Redonda</button>
+          <button type="button" class="chip" data-shape="rect" aria-pressed="false">Retangular</button>
+          <button type="button" class="chip hidden" id="btnRemovePhoto">Remover foto</button>
+        </div>
+      </div>
+      <div>
+        <span class="field-label">Adesivos · até 6 no cartão</span>
+        <div class="sticker-grid" id="stickerGrid"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">
+          <span class="hint" id="stickerCount"></span>
+          <button type="button" class="link-btn" id="btnClearStickers">Limpar adesivos</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SURPRESA -->
+    <div class="tab-page" id="tab-surpresa">
+      <div class="switch-row">
+        <div class="grow">
+          <strong><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Envelope virtual</strong>
+          <p class="hint">Ela toca no selo de lacre para abrir o cartão.</p>
+        </div>
+        <button type="button" class="switch" id="switchEnvelope" role="switch" aria-checked="true" aria-label="Envelope virtual"></button>
+      </div>
+      <div class="switch-row">
+        <div class="grow">
+          <strong><svg class="icon" viewBox="0 0 24 24"><path d="M9 11.5a5.5 5.5 0 1 1 6.4 5.3L21 22"/><circle cx="9" cy="11" r="1" fill="currentColor"/></svg>Raspadinha surpresa</strong>
+          <p class="hint">Um segredo escondido para raspar com o dedo.</p>
+        </div>
+        <button type="button" class="switch" id="switchScratch" role="switch" aria-checked="false" aria-label="Raspadinha surpresa"></button>
+      </div>
+      <div id="scratchField" class="hidden">
+        <label class="field-label" for="scratchSecret">Texto secreto sob a raspadinha</label>
+        <input type="text" id="scratchSecret" value="Surpresa: hoje o jantar é por minha conta, no seu restaurante preferido!" maxlength="140">
+      </div>
+    </div>
+
+    <div class="save-row">
+      <button type="button" class="btn btn-primary" id="btnSave">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>
+        Salvar cartão na galeria
+      </button>
+      <p class="hint">Salva o cartão completo — tema, foto e adesivos — para reabrir e editar nesta sessão.</p>
+    </div>
+  </section>
+
+  <!-- ============ PRÉVIA ============ -->
+  <section class="preview-col" aria-label="Pré-visualização do cartão">
+    <div class="preview-head">
+      <span class="live"><span class="live-dot"></span>Prévia em tempo real</span>
+      <button type="button" class="btn" id="btnHearts" style="padding:7px 15px">
+        <svg class="icon fill" viewBox="0 0 24 24" style="color:var(--vermelho)"><path d="M12 21C7 16.5 3 13.2 3 9.3 3 6.4 5.2 4.5 7.7 4.5c1.7 0 3.3.9 4.3 2.4 1-1.5 2.6-2.4 4.3-2.4 2.5 0 4.7 1.9 4.7 4.8 0 3.9-4 7.2-9 11.7z"/></svg>
+        Soltar corações
+      </button>
+    </div>
+
+    <div class="stage">
+      <div class="envelope-shell" id="envelopeShell">
+        <button type="button" class="envelope-cover" id="envelopeCover" aria-label="Abrir o envelope">
+          <span class="seal" aria-hidden="true">
+            <svg class="icon fill" viewBox="0 0 24 24" style="width:34px;height:34px"><path d="M12 21C7 16.5 3 13.2 3 9.3 3 6.4 5.2 4.5 7.7 4.5c1.7 0 3.3.9 4.3 2.4 1-1.5 2.6-2.4 4.3-2.4 2.5 0 4.7 1.9 4.7 4.8 0 3.9-4 7.2-9 11.7z"/></svg>
+          </span>
+          <h2 id="envelopeTitle">Para o meu amor</h2>
+          <p>Você recebeu uma surpresa especial…</p>
+          <span class="open-cta">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            Toque para abrir
+          </span>
+        </button>
+
+        <article class="card hidden" id="actualCard" data-theme="creme" data-pattern="hearts" data-font="hand" aria-label="Cartão">
+          <div class="card-stickers" id="cardStickers" aria-hidden="true"></div>
+          <header class="card-head">
+            <div>
+              <span class="card-recipient" id="displayRecipient">Minha Princesa</span>
+              <span class="card-subtitle" id="displaySubtitle">Uma mensagem especial só pra você</span>
+            </div>
+            <span class="card-badge" id="topBadge" aria-hidden="true">💖</span>
+          </header>
+          <div class="card-body">
+            <div class="card-photo circle hidden" id="cardPhoto"><img id="cardPhotoImg" alt="Foto do casal no cartão"></div>
+            <h2 class="card-title" id="displayTitle">Razões pelas quais eu te amo hoje</h2>
+            <p class="card-message" id="displayMessage"></p>
+            <div class="scratch hidden" id="scratchArea">
+              <div class="scratch-under" id="scratchUnder"></div>
+              <canvas id="scratchCanvas" aria-label="Raspe aqui para revelar a surpresa"></canvas>
+            </div>
+          </div>
+          <footer class="card-foot">
+            <span class="card-date" id="cardDate"></span>
+            <span class="card-sender" id="displaySender">Seu eterno apaixonado</span>
+          </footer>
+        </article>
+      </div>
+    </div>
+
+    <div class="action-bar">
+      <button type="button" class="btn btn-blue" id="btnDownload">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 4v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></svg>
+        Baixar PNG
+      </button>
+      <button type="button" class="btn btn-whats" id="btnWhats">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-16.6 4.6L3 21l4.5-1.3A9 9 0 0 1 21 12z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1.5-1.5 3 1c-.3 1.8-1.7 3-3.5 2.8C10.6 16.8 7.2 13.4 6.7 8.5 6.5 6.7 7.7 5.3 9.5 5l1 3z" fill="currentColor" stroke="none"/></svg>
+        WhatsApp
+      </button>
+      <button type="button" class="btn btn-icon" id="btnCopy" aria-label="Copiar mensagem" title="Copiar mensagem">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+      </button>
+      <button type="button" class="btn btn-icon" id="btnReset" aria-label="Fechar o envelope de novo" title="Fechar o envelope de novo">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>
+      </button>
+    </div>
+  </section>
+</main>
+
+<!-- ============ GALERIA ============ -->
+<div class="overlay" id="galleryOverlay" role="dialog" aria-modal="true" aria-label="Galeria de cartões salvos">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Meus cartões</h3>
+      <button type="button" class="btn btn-icon" id="btnCloseGallery" aria-label="Fechar galeria">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body"><div class="gallery-grid" id="galleryGrid"></div></div>
+  </div>
+</div>
+
+<!-- ============ MODO SURPRESA ============ -->
+<div class="overlay present-overlay" id="presentOverlay" role="dialog" aria-modal="true" aria-label="Modo Surpresa">
+  <button type="button" class="present-close" id="btnClosePresent" aria-label="Fechar Modo Surpresa">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <div class="present-slot" id="presentSlot"></div>
+  <button type="button" class="btn btn-primary" id="btnPresentHearts" style="padding:12px 26px">
+    <svg class="icon fill" viewBox="0 0 24 24"><path d="M12 21C7 16.5 3 13.2 3 9.3 3 6.4 5.2 4.5 7.7 4.5c1.7 0 3.3.9 4.3 2.4 1-1.5 2.6-2.4 4.3-2.4 2.5 0 4.7 1.9 4.7 4.8 0 3.9-4 7.2-9 11.7z"/></svg>
+    Chuva de corações
+  </button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+
+  var THEMES = [
+    { id:"creme", name:"Creme & Vinho", desc:"Fundo creme, título em vinho, acento vermelho", bg:"#FFF8EF", band:"#880618" },
+    { id:"noite", name:"Noite Vermelha", desc:"Fundo quase-preto com brilho coral", bg:"#170812", band:"#F63D52" },
+    { id:"azul",  name:"Azul-Noite", desc:"Fundo azul-noite, texto creme, acento coral", bg:"#21354D", band:"#5692B6" },
+    { id:"vinho", name:"Vinho Profundo", desc:"Fundo vinho, texto creme", bg:"#880618", band:"#F63D52" },
+    { id:"areia", name:"Rosa-Areia", desc:"Fundo rosa-areia, texto azul-noite, acento petróleo", bg:"#F2E8E6", band:"#316E8E" }
+  ];
+  var TEMPLATES = {
+    classic:{ badge:"💖", subtitle:"Uma mensagem especial só pra você",
+      title:"Razões pelas quais eu te amo hoje",
+      message:"Você torna meus dias mais leves, mais felizes e cheios de cor. Obrigado por ser minha companheira de vida, minha melhor amiga e meu grande amor!" },
+    coupon:{ badge:"🎟️", subtitle:"Vale-presente oficial do amor",
+      title:"Vale-presente de amor",
+      message:"Este vale dá direito a:\n\n1× massagem relaxante nas costas (mínimo 30 min)\n+ jantar especial escolhido por você\n+ zero reclamações do marido hoje!" },
+    certificate:{ badge:"🏅", subtitle:"Certificado oficial · com louvor",
+      title:"Certificado de Melhor Esposa do Mundo",
+      message:"Certificamos, com louvor, que esta mulher incrível é dona do sorriso mais lindo do universo e está oficialmente licenciada para ser mimada todos os dias." },
+    fine:{ badge:"🚨", subtitle:"Departamento do Amor · notificação",
+      title:"Multa do Departamento do Amor",
+      message:"Infração grave detectada.\n\nMotivo: excesso inadmissível de fofura e roubo sistemático do meu coração.\n\nPenalidade: 100 beijos e abraços apertados, imediatos!" }
+  };
+  var PHRASES = {
+    romantic:[
+      "Se eu tivesse que escolher de novo, escolheria você — em todas as vidas, em todos os mundos, sem pensar duas vezes.",
+      "Seu sorriso é o meu lugar favorito no mundo. Obrigado por transformar dias comuns em memórias bonitas.",
+      "Amar você é a parte mais fácil e mais bonita dos meus dias. Que a gente continue se escolhendo, sempre.",
+      "Você é a calma e a festa ao mesmo tempo. Meu amor, minha melhor amiga, meu lar."
+    ],
+    funny:[
+      "Você roubou meu coração, meu cobertor e o último pedaço de pizza. E eu ainda te amo mais a cada dia.",
+      "Relatório oficial: continuo perdidamente apaixonado. Sem previsão de cura, e nem quero.",
+      "Se beleza fosse crime, você pegaria prisão perpétua — e eu seria seu cúmplice feliz.",
+      "Você é a razão de eu sorrir olhando para o celular igual bobo. Culpa sua, amor."
+    ],
+    short:[
+      "Você é o melhor capítulo da minha história. Te amo, hoje e sempre.",
+      "Só passei para dizer: você é linda, incrível e muito amada.",
+      "Meu lugar favorito é do seu lado. Simples assim.",
+      "Te amo mais do que ontem — e olha que ontem já era muito."
+    ],
+    apology:[
+      "Me desculpa por hoje, meu amor. Você merece o meu melhor, e eu prometo cuidar melhor da gente.",
+      "Errei, e sei disso. Te amo demais para deixar um dia ruim falar mais alto que nós dois.",
+      "Perdão pelo tropeço. Você é preciosa demais para eu magoar — posso te compensar com um abraço demorado?",
+      "Sinto muito, de verdade. Vamos conversar com calma? Seu coração importa mais que meu orgulho."
+    ]
+  };
+  var STICKERS = ["❤️","💖","👑","🌹","🐱","☕","🥂","🍫","✨","💌","🧸","💍"];
+
+  var state = {
+    template:"classic", theme:"creme", font:"hand", pattern:"hearts",
+    recipient:"Minha Princesa", sender:"Seu eterno apaixonado",
+    title:TEMPLATES.classic.title, message:TEMPLATES.classic.message,
+    stickers:["❤️","✨"], photo:"", photoShape:"circle",
+    envelope:true, envelopeOpen:false,
+    scratch:false, scratchSecret:$("scratchSecret").value
+  };
+  var savedCards = [];
+  var phraseIndex = { romantic:-1, funny:-1, short:-1, apology:-1 };
+  var toastTimer = null;
+
+  function toast(msg){
+    var t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+  }
+
+  /* ---------- Som discreto (Web Audio, criado no toque) ---------- */
+  var audioCtx = null;
+  function playSound(kind){
+    try{
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      var notes = kind === "pop" ? [523] : [523.25, 659.25, 783.99];
+      notes.forEach(function(freq, i){
+        var osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.frequency.value = freq;
+        var t0 = audioCtx.currentTime + i * 0.08;
+        gain.gain.setValueAtTime(0.16, t0);
+        gain.gain.linearRampToValueAtTime(0.001, t0 + 0.28);
+        osc.start(t0); osc.stop(t0 + 0.3);
+      });
+    }catch(e){ /* sem som, sem problema */ }
+  }
+
+  /* ---------- Renderização do cartão ---------- */
+  var card = $("actualCard");
+  function render(){
+    card.dataset.theme = state.theme;
+    card.dataset.pattern = state.pattern;
+    card.dataset.font = state.font;
+    $("displayRecipient").textContent = state.recipient || "Meu amor";
+    $("displaySender").textContent = state.sender || "Seu amor";
+    $("displayTitle").textContent = state.title || "Para você";
+    $("displayMessage").textContent = state.message;
+    $("displaySubtitle").textContent = TEMPLATES[state.template].subtitle;
+    $("topBadge").textContent = TEMPLATES[state.template].badge;
+    $("envelopeTitle").textContent = "Para " + (state.recipient || "o meu amor");
+
+    var wrap = $("cardStickers"); wrap.innerHTML = "";
+    state.stickers.forEach(function(s, i){
+      var span = document.createElement("span");
+      span.textContent = s;
+      span.style.animationDelay = (i * 0.35) + "s";
+      wrap.appendChild(span);
+    });
+    $("stickerCount").textContent = state.stickers.length + " de 6 adesivos no cartão";
+
+    var photoBox = $("cardPhoto");
+    if (state.photo){
+      $("cardPhotoImg").src = state.photo;
+      photoBox.className = "card-photo " + state.photoShape;
+    } else {
+      photoBox.className = "card-photo " + state.photoShape + " hidden";
+    }
+    $("btnRemovePhoto").classList.toggle("hidden", !state.photo);
+
+    $("scratchArea").classList.toggle("hidden", !state.scratch);
+    $("scratchUnder").textContent = state.scratchSecret;
+
+    var theme = THEMES.filter(function(t){ return t.id === state.theme; })[0];
+    $("themeName").innerHTML = "";
+    var strong = document.createElement("span"); strong.textContent = theme.name;
+    var small = document.createElement("small"); small.textContent = theme.desc;
+    $("themeName").appendChild(strong); $("themeName").appendChild(small);
+  }
+
+  function syncPressed(container, attr, value){
+    container.querySelectorAll("[" + attr + "]").forEach(function(btn){
+      btn.setAttribute("aria-pressed", btn.getAttribute(attr) === value ? "true" : "false");
+    });
+  }
+
+  /* ---------- Envelope ---------- */
+  function refreshEnvelope(){
+    var shell = $("envelopeShell"), cover = $("envelopeCover");
+    if (!state.envelope){
+      cover.classList.add("hidden"); card.classList.remove("hidden"); shell.classList.add("bare");
+    } else if (state.envelopeOpen){
+      cover.classList.add("hidden"); card.classList.remove("hidden"); shell.classList.remove("bare");
+    } else {
+      cover.classList.remove("hidden"); card.classList.add("hidden"); shell.classList.remove("bare");
+    }
+    if (state.scratch && (state.envelopeOpen || !state.envelope)) initScratch();
+  }
+  function openEnvelope(){
+    if (state.envelopeOpen && !card.classList.contains("hidden")) return;
+    state.envelopeOpen = true;
+    playSound("open");
+    refreshEnvelope();
+    burstHearts();
+  }
+  $("envelopeCover").addEventListener("click", openEnvelope);
+  $("btnReset").addEventListener("click", function(){
+    state.envelopeOpen = false;
+    if (!state.envelope){ toast("O envelope está desligado na aba Surpresa."); return; }
+    refreshEnvelope();
+    toast("Envelope fechado de novo, pronto para a surpresa.");
+  });
+
+  /* ---------- Raspadinha ---------- */
+  var scratchReady = false;
+  function initScratch(){
+    var canvas = $("scratchCanvas"), area = $("scratchArea");
+    if (!state.scratch || area.classList.contains("hidden")) return;
+    requestAnimationFrame(function(){
+      var w = area.clientWidth, h = area.clientHeight;
+      if (!w || !h) return;
+      canvas.width = w; canvas.height = h;
+      canvas.classList.remove("done");
+      var ctx = canvas.getContext("2d");
+      var grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#B40617"); grad.addColorStop(0.55, "#F63D52"); grad.addColorStop(1, "#880618");
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "rgba(255,248,239,.92)";
+      ctx.font = "800 14px 'Plus Jakarta Sans', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("✦  RASPE AQUI COM O DEDO  ✦", w / 2, h / 2 + 5);
+      scratchReady = true;
+    });
+  }
+  (function bindScratch(){
+    var canvas = $("scratchCanvas"), drawing = false;
+    function scratchAt(e){
+      if (!drawing || !scratchReady) return;
+      var rect = canvas.getBoundingClientRect();
+      var x = (e.clientX - rect.left) * (canvas.width / rect.width);
+      var y = (e.clientY - rect.top) * (canvas.height / rect.height);
+      var ctx = canvas.getContext("2d");
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.beginPath(); ctx.arc(x, y, 24, 0, Math.PI * 2); ctx.fill();
+    }
+    function maybeReveal(){
+      if (!scratchReady) return;
+      var ctx = canvas.getContext("2d");
+      try{
+        var data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        var clear = 0, total = 0;
+        for (var i = 3; i < data.length; i += 64){ total++; if (data[i] < 40) clear++; }
+        if (total && clear / total > 0.55){
+          canvas.classList.add("done");
+          playSound("sparkle"); burstHearts();
+        }
+      }catch(e){ /* canvas protegido: segue raspando */ }
+    }
+    canvas.addEventListener("pointerdown", function(e){ drawing = true; canvas.setPointerCapture(e.pointerId); scratchAt(e); });
+    canvas.addEventListener("pointermove", scratchAt);
+    canvas.addEventListener("pointerup", function(){ drawing = false; maybeReveal(); });
+    canvas.addEventListener("pointercancel", function(){ drawing = false; });
+  })();
+
+  /* ---------- Corações ---------- */
+  function burstHearts(originEl){
+    playSound("sparkle");
+    var rect = originEl ? originEl.getBoundingClientRect() : null;
+    var cx = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+    var cy = rect ? rect.top + rect.height / 2 : window.innerHeight / 2.4;
+    var glyphs = ["❤️","💖","💕","✨","🌹"];
+    for (var i = 0; i < 16; i++){
+      var heart = document.createElement("div");
+      heart.className = "float-heart";
+      heart.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+      heart.style.left = (cx + Math.random() * 180 - 90) + "px";
+      heart.style.top = (cy + Math.random() * 60 - 30) + "px";
+      heart.style.fontSize = (18 + Math.random() * 16) + "px";
+      document.body.appendChild(heart);
+      setTimeout(function(el){ el.remove(); }, 2500, heart);
+    }
+  }
+  $("btnHearts").addEventListener("click", function(){ burstHearts(this); });
+  $("btnPresentHearts").addEventListener("click", function(){ burstHearts(this); });
+
+  /* ---------- Modo claro / noite ---------- */
+  function setMode(mode){
+    document.documentElement.dataset.mode = mode;
+    $("modeLight").setAttribute("aria-pressed", mode === "light" ? "true" : "false");
+    $("modeDark").setAttribute("aria-pressed", mode === "dark" ? "true" : "false");
+  }
+  $("modeLight").addEventListener("click", function(){ setMode("light"); });
+  $("modeDark").addEventListener("click", function(){ setMode("dark"); });
+  if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) setMode("dark");
+
+  /* ---------- Abas ---------- */
+  document.querySelectorAll(".tabs [data-tab]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll(".tabs [data-tab]").forEach(function(b){ b.setAttribute("aria-selected", "false"); });
+      btn.setAttribute("aria-selected", "true");
+      document.querySelectorAll(".tab-page").forEach(function(p){ p.classList.remove("active"); });
+      $("tab-" + btn.dataset.tab).classList.add("active");
+    });
+  });
+
+  /* ---------- Modelos ---------- */
+  $("tplGrid").addEventListener("click", function(e){
+    var btn = e.target.closest("[data-template]"); if (!btn) return;
+    state.template = btn.dataset.template;
+    state.title = TEMPLATES[state.template].title;
+    state.message = TEMPLATES[state.template].message;
+    $("cardTitle").value = state.title;
+    $("cardMessage").value = state.message;
+    syncPressed($("tplGrid"), "data-template", state.template);
+    render();
+  });
+
+  /* ---------- Temas e paleta ---------- */
+  var themeRow = $("themeRow");
+  THEMES.forEach(function(theme){
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "theme-swatch";
+    btn.dataset.theme = theme.id;
+    btn.setAttribute("aria-pressed", theme.id === state.theme ? "true" : "false");
+    btn.setAttribute("aria-label", "Tema " + theme.name);
+    btn.title = theme.name;
+    btn.style.background = theme.bg;
+    var band = document.createElement("span"); band.style.background = theme.band;
+    btn.appendChild(band);
+    btn.addEventListener("click", function(){
+      state.theme = theme.id;
+      syncPressed(themeRow, "data-theme", state.theme);
+      render();
+    });
+    themeRow.appendChild(btn);
+  });
+
+  /* ---------- Fonte e padrão ---------- */
+  $("fontSelect").addEventListener("change", function(){ state.font = this.value; render(); });
+  $("patternRow").addEventListener("click", function(e){
+    var btn = e.target.closest("[data-pattern]"); if (!btn) return;
+    state.pattern = btn.dataset.pattern;
+    syncPressed($("patternRow"), "data-pattern", state.pattern);
+    render();
+  });
+
+  /* ---------- Textos ---------- */
+  function bindText(id, key){
+    $(id).addEventListener("input", function(){ state[key] = this.value; render(); });
+  }
+  bindText("recipientName", "recipient");
+  bindText("senderName", "sender");
+  bindText("cardTitle", "title");
+  bindText("cardMessage", "message");
+  $("scratchSecret").addEventListener("input", function(){
+    state.scratchSecret = this.value; render();
+    if (state.scratch) initScratch();
+  });
+
+  $("phraseRow").addEventListener("click", function(e){
+    var btn = e.target.closest("[data-tone]"); if (!btn) return;
+    var tone = btn.dataset.tone;
+    phraseIndex[tone] = (phraseIndex[tone] + 1) % PHRASES[tone].length;
+    state.message = PHRASES[tone][phraseIndex[tone]];
+    $("cardMessage").value = state.message;
+    render(); playSound("pop");
+  });
+
+  /* ---------- Foto ---------- */
+  $("photoInput").addEventListener("change", function(){
+    var file = this.files && this.files[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")){ toast("Escolha um arquivo de imagem válido."); return; }
+    var reader = new FileReader();
+    reader.onload = function(){
+      state.photo = reader.result;
+      render();
+      if (state.envelope && !state.envelopeOpen) openEnvelope(); else burstHearts();
+      toast("Foto aplicada ao cartão.");
+    };
+    reader.readAsDataURL(file);
+  });
+  $("shapeRow").addEventListener("click", function(e){
+    var btn = e.target.closest("[data-shape]"); if (!btn) return;
+    state.photoShape = btn.dataset.shape;
+    syncPressed($("shapeRow"), "data-shape", state.photoShape);
+    render();
+  });
+  $("btnRemovePhoto").addEventListener("click", function(){
+    state.photo = ""; $("photoInput").value = ""; render();
+    toast("Foto removida.");
+  });
+
+  /* ---------- Adesivos ---------- */
+  var stickerGrid = $("stickerGrid");
+  STICKERS.forEach(function(s){
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.textContent = s;
+    btn.setAttribute("aria-label", "Adicionar adesivo " + s);
+    btn.addEventListener("click", function(){
+      if (state.stickers.length >= 6){ toast("Máximo de 6 adesivos — limpe para trocar."); return; }
+      state.stickers.push(s); render(); playSound("pop");
+    });
+    stickerGrid.appendChild(btn);
+  });
+  $("btnClearStickers").addEventListener("click", function(){ state.stickers = []; render(); });
+
+  /* ---------- Interruptores da surpresa ---------- */
+  function bindSwitch(id, onChange){
+    $(id).addEventListener("click", function(){
+      var next = this.getAttribute("aria-checked") !== "true";
+      this.setAttribute("aria-checked", next ? "true" : "false");
+      onChange(next);
+    });
+  }
+  bindSwitch("switchEnvelope", function(on){
+    state.envelope = on;
+    if (on) state.envelopeOpen = false;
+    refreshEnvelope();
+  });
+  bindSwitch("switchScratch", function(on){
+    state.scratch = on;
+    $("scratchField").classList.toggle("hidden", !on);
+    render();
+    if (on){
+      if (state.envelope && !state.envelopeOpen) openEnvelope();
+      else initScratch();
+    }
+  });
+
+  /* ---------- Copiar / WhatsApp / PNG ---------- */
+  function copyText(text, okMsg){
+    function done(){ toast(okMsg); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); done(); }
+      catch(e){ toast("Não consegui copiar automaticamente."); }
+      ta.remove();
+    }
+  }
+  function cardText(){
+    return "💌 " + state.title + "\n\nPara: " + state.recipient + "\n\n" + state.message + "\n\n— " + state.sender;
+  }
+  $("btnCopy").addEventListener("click", function(){ copyText(cardText(), "Mensagem copiada."); });
+  $("btnWhats").addEventListener("click", function(){
+    window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(cardText()), "_blank", "noopener");
+  });
+
+  $("btnDownload").addEventListener("click", function(){
+    var btn = this;
+    if (typeof html2canvas === "undefined"){ toast("O gerador de imagem não carregou. Verifique a conexão e tente de novo."); return; }
+    if (card.classList.contains("hidden")) openEnvelope();
+    var original = btn.innerHTML;
+    btn.innerHTML = "Gerando PNG…"; btn.disabled = true;
+    setTimeout(function(){
+      html2canvas(card, { scale: 2, useCORS: true, backgroundColor: null, logging: false })
+        .then(function(canvas){
+          var link = document.createElement("a");
+          var name = (state.recipient || "amor").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-");
+          link.download = "cartao-" + name + ".png";
+          link.href = canvas.toDataURL("image/png");
+          document.body.appendChild(link); link.click(); link.remove();
+          burstHearts(btn);
+          toast("PNG baixado. Pronto para enviar para ela.");
+        })
+        .catch(function(){ toast("Não consegui gerar o PNG agora. Tente de novo."); })
+        .then(function(){ btn.innerHTML = original; btn.disabled = false; });
+    }, 380);
+  });
+
+  /* ---------- Modo Surpresa (move o cartão de verdade) ---------- */
+  var cardHome = null;
+  $("btnPresent").addEventListener("click", function(){
+    if (state.envelope && !state.envelopeOpen) openEnvelope();
+    cardHome = card.parentNode;
+    $("presentSlot").appendChild(card);
+    card.classList.remove("hidden");
+    $("presentOverlay").classList.add("open");
+    if (state.scratch) initScratch();
+    burstHearts();
+  });
+  function closePresent(){
+    $("presentOverlay").classList.remove("open");
+    if (cardHome) cardHome.appendChild(card);
+    refreshEnvelope();
+  }
+  $("btnClosePresent").addEventListener("click", closePresent);
+  $("presentOverlay").addEventListener("click", function(e){ if (e.target === this) closePresent(); });
+
+  /* ---------- Galeria (sessão) ---------- */
+  function updateSavedCount(){ $("savedCount").textContent = savedCards.length; }
+  $("btnSave").addEventListener("click", function(){
+    var copy = JSON.parse(JSON.stringify(state));
+    copy.id = Date.now();
+    copy.savedAt = new Date().toLocaleDateString("pt-BR");
+    savedCards.unshift(copy);
+    updateSavedCount();
+    burstHearts(this);
+    toast("Cartão salvo na galeria.");
+    openGallery();
+  });
+  function openGallery(){
+    var grid = $("galleryGrid"); grid.innerHTML = "";
+    if (!savedCards.length){
+      grid.innerHTML = '<div class="empty" style="grid-column:1/-1">' +
+        '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21C7 16.5 3 13.2 3 9.3 3 6.4 5.2 4.5 7.7 4.5c1.7 0 3.3.9 4.3 2.4 1-1.5 2.6-2.4 4.3-2.4 2.5 0 4.7 1.9 4.7 4.8 0 3.9-4 7.2-9 11.7z"/></svg>' +
+        "<p>Nenhum cartão salvo ainda.<br>Crie o primeiro e toque em “Salvar cartão na galeria”.</p></div>";
+    }
+    savedCards.forEach(function(c){
+      var theme = THEMES.filter(function(t){ return t.id === c.theme; })[0];
+      var el = document.createElement("div"); el.className = "saved";
+      var top = document.createElement("div"); top.className = "saved-top";
+      var who = document.createElement("span"); who.textContent = c.recipient;
+      var when = document.createElement("time"); when.textContent = c.savedAt;
+      top.appendChild(who); top.appendChild(when);
+      var h = document.createElement("h4"); h.textContent = c.title;
+      var p = document.createElement("p"); p.textContent = c.message;
+      var meta = document.createElement("p");
+      meta.textContent = "Tema " + (theme ? theme.name : c.theme) + " · " + c.sender;
+      var actions = document.createElement("div"); actions.className = "saved-actions";
+      var openBtn = document.createElement("button");
+      openBtn.type = "button"; openBtn.className = "btn btn-primary"; openBtn.textContent = "Reabrir e editar";
+      openBtn.addEventListener("click", function(){ loadCard(c); });
+      var delBtn = document.createElement("button");
+      delBtn.type = "button"; delBtn.className = "btn"; delBtn.textContent = "Excluir";
+      delBtn.addEventListener("click", function(){
+        savedCards = savedCards.filter(function(x){ return x.id !== c.id; });
+        updateSavedCount(); openGallery();
+        toast("Cartão excluído da galeria.");
+      });
+      actions.appendChild(openBtn); actions.appendChild(delBtn);
+      el.appendChild(top); el.appendChild(h); el.appendChild(p); el.appendChild(meta); el.appendChild(actions);
+      grid.appendChild(el);
+    });
+    $("galleryOverlay").classList.add("open");
+  }
+  function loadCard(c){
+    Object.keys(state).forEach(function(k){ if (k in c) state[k] = JSON.parse(JSON.stringify(c[k])); });
+    $("recipientName").value = state.recipient;
+    $("senderName").value = state.sender;
+    $("cardTitle").value = state.title;
+    $("cardMessage").value = state.message;
+    $("scratchSecret").value = state.scratchSecret;
+    $("fontSelect").value = state.font;
+    $("switchEnvelope").setAttribute("aria-checked", state.envelope ? "true" : "false");
+    $("switchScratch").setAttribute("aria-checked", state.scratch ? "true" : "false");
+    $("scratchField").classList.toggle("hidden", !state.scratch);
+    syncPressed($("tplGrid"), "data-template", state.template);
+    syncPressed(themeRow, "data-theme", state.theme);
+    syncPressed($("patternRow"), "data-pattern", state.pattern);
+    syncPressed($("shapeRow"), "data-shape", state.photoShape);
+    state.envelopeOpen = false;
+    $("galleryOverlay").classList.remove("open");
+    render(); refreshEnvelope();
+    toast("Cartão reaberto. Pode editar à vontade.");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  $("btnGallery").addEventListener("click", openGallery);
+  $("btnCloseGallery").addEventListener("click", function(){ $("galleryOverlay").classList.remove("open"); });
+  $("galleryOverlay").addEventListener("click", function(e){ if (e.target === this) this.classList.remove("open"); });
+  document.addEventListener("keydown", function(e){
+    if (e.key !== "Escape") return;
+    $("galleryOverlay").classList.remove("open");
+    if ($("presentOverlay").classList.contains("open")) closePresent();
+  });
+
+  /* ---------- Início ---------- */
+  $("cardDate").textContent = new Date().toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" });
+  render();
+  refreshEnvelope();
+  updateSavedCount();
+})();
+</script>
+</body>
+</html>
